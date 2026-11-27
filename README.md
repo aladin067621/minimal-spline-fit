@@ -9,15 +9,11 @@ This code was used in the following article (not published yet):
 
 ## Method
 
-The code combines three components:
+The experimental scatter (`sigma_scatter`) is estimated using the [Minimal Spline Fit method](https://garfield.chem.elte.hu/Turanyi/pdf/153_Nagy_ECM21-336.pdf). Spline trendlines of increasing complexity are fitted to each experimental data series, and the optimal fit is selected using the corrected Akaike Information Criterion ([AICc](https://ieeexplore.ieee.org/abstract/document/1100705/)). The scatter is then calculated from the residuals of the selected spline with a degrees-of-freedom correction.
 
-1. **Minimal Spline Fit** – Fits Akima spline trendlines of increasing complexity to experimental data. The residual scatter from the selected spline is used to estimate `sigma_scatter`, representing the experimental noise.
+Model predictions are evaluated using the [objective function proposed by Turányi et al. (2012)](https://doi.org/10.1002/kin.20717). The method accounts for both the reported experimental uncertainty (`sigma_exp`) and the scatter of the experimental data (`sigma_scatter`). The total uncertainty is calculated as:
 
-2. **AICc (Akaike Information Criterion)** – Selects the optimal spline complexity by balancing the quality of the fit against model complexity, helping to prevent overfitting.
-
-3. **Objective Function (`E`)** – Quantifies the deviation between model predictions and experimental measurements, taking into account the total uncertainty:
-
-   `sigma_total = sqrt(sigma_exp**2 + sigma_scatter**2)`
+`sigma_total = sqrt(sigma_exp**2 + sigma_scatter**2)`
 
 ## Installation
 
