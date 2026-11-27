@@ -1,26 +1,27 @@
-# Minimal Spline Fit
 
-A Python toolbox for quantitative evaluation of model predictions against experimental data.
+# Kinetic Model Evaluation
 
-Estimates experimental noise (`sigma_scatter`) using Akima spline trendlines with AICc model selection, then computes objective function values (`E`) that quantify the total error of model predictions.
+Here you can find Python code for evaluating kinetic model predictions against experimental data. It includes code for estimating experimental data scatter using the [Minimal Spline Fit method proposed by Nagy and Turányi](https://garfield.chem.elte.hu/Turanyi/pdf/153_Nagy_ECM21-336.pdf), and for evaluating model performance while accounting for measurement uncertainties.
+
+This code was used in the following article (not published yet):
+
+**Kinetic Mechanisms of Ammonia/Hydrogen Combustion: A Comparative Study**
 
 ## Method
 
-The approach combines three components:
+The code combines three components:
 
-1. **Minimal Spline Fit** — Fits Akima spline trendlines of increasing complexity to experimental data. The residual scatter from the best-fitting spline estimates `sigma_scatter`, the experimental noise [1].
+1. **Minimal Spline Fit** – Fits Akima spline trendlines of increasing complexity to experimental data. The residual scatter from the selected spline is used to estimate `sigma_scatter`, representing the experimental noise.
 
-2. **AICc (Akaike Information Criterion)** — Selects the optimal spline complexity by balancing fit quality against model complexity, preventing overfitting [2].
+2. **AICc (Akaike Information Criterion)** – Selects the optimal spline complexity by balancing the quality of the fit against model complexity, helping to prevent overfitting.
 
-3. **Objective Function (E)** — Quantifies how far model predictions deviate from experiments, normalized by total uncertainty `sigma_total = sqrt(sigma_exp^2 + sigma_scatter^2)` [3].
+3. **Objective Function (`E`)** – Quantifies the deviation between model predictions and experimental measurements, taking into account the total uncertainty:
 
-### References
-
-- [1] T. Nagy, T. Turanyi, *European Combustion Meeting 2021*, Paper 336.
-- [2] H. Akaike, *IEEE Trans. Autom. Control* **19** (1974) 716-723.
-- [3] T. Turanyi et al., *Int. J. Chem. Kinetics* **44** (2012) 284-302.
+   `sigma_total = sqrt(sigma_exp**2 + sigma_scatter**2)`
 
 ## Installation
+
+Install the required Python packages:
 
 ```bash
 pip install numpy scipy
@@ -28,9 +29,9 @@ pip install numpy scipy
 
 ## Usage
 
-### Standalone: Estimate experimental noise
+### Standalone: Estimate Experimental Scatter
 
-Provide a CSV with columns `series, x, y_exp`:
+Provide a CSV file with the columns `series`, `x`, and `y_exp`:
 
 ```python
 from pathlib import Path
@@ -42,9 +43,9 @@ for series, sigma in sorted(scatter.items()):
     print(f"{series}: sigma_scatter = {sigma:.4f}")
 ```
 
-### Full evaluation: Compute E values
+### Full Evaluation: Compute E Values
 
-Provide a CSV with columns `series, x, y_exp, sigma_exp, y_sim`:
+Provide a CSV file with the columns `series`, `x`, `y_exp`, `sigma_exp`, and `y_sim`:
 
 ```python
 from pathlib import Path
@@ -61,7 +62,7 @@ for s, r in sorted(series_results.items()):
 print(f"E_overall = {e_overall:.4f}")
 ```
 
-### Running the examples
+### Running the Examples
 
 ```bash
 python examples/scatter_only.py
@@ -70,7 +71,7 @@ python examples/full_evaluation.py
 
 ## Input Format
 
-### For scatter estimation (`scatter.py`)
+### For Scatter Estimation (`scatter.py`)
 
 ```csv
 series,x,y_exp
@@ -79,7 +80,7 @@ series_1,150.0,0.7
 series_2,200.0,0.3
 ```
 
-### For full evaluation (`evaluation.py`)
+### For Full Evaluation (`evaluation.py`)
 
 ```csv
 series,x,y_exp,sigma_exp,y_sim
@@ -88,36 +89,31 @@ series_1,150.0,0.7,0.07,0.68
 series_2,200.0,0.3,0.03,0.31
 ```
 
-Each series must have at least 4 data points for spline fitting.
+Each series must contain at least 4 data points for spline fitting.
 
 ## Output
 
-The E value per series is:
+The E value for each series is calculated as:
 
+```text
+E_series = mean(((y_sim - y_exp) / sigma_total)**2)
 ```
-E_series = mean( ((y_sim - y_exp) / sigma_total)^2 )
-```
 
-where `sigma_total = sqrt(sigma_exp^2 + sigma_scatter^2)`.
+where:
 
-`E_overall` is the mean of all pointwise E values across all series.
+`sigma_total = sqrt(sigma_exp**2 + sigma_scatter**2)`
 
-- `E ≈ 1` means model predictions match experiments within expected uncertainty.
-- `E >> 1` means model predictions deviate significantly from experiments.
-- `E << 1` means experimental uncertainties are overestimated.
+The overall evaluation score is returned as `E_overall`.
+
+The E value can be interpreted as follows:
+
+- `E ≈ 1` means model predictions agree with experimental measurements within the expected uncertainty.
+- `E >> 1` means model predictions deviate significantly from experimental measurements.
+- `E << 1` means the experimental uncertainties may be overestimated.
+
 
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
 
-## Citation
 
-If you use this toolbox in your research, please cite:
-
-```bibtex
-@software{minimal_spline_fit,
-  title  = {Minimal Spline Fit: Quantitative Evaluation of Model Predictions},
-  year   = {2026},
-  url    = {https://github.com/minimal-spline-fit}
-}
-```
