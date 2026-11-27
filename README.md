@@ -89,23 +89,7 @@ Each series must contain at least 4 data points for spline fitting.
 
 ## Output
 
-The E value for each series is calculated as:
-
-```text
-E_series = mean(((y_sim - y_exp) / sigma_total)**2)
-```
-
-where:
-
-`sigma_total = sqrt(sigma_exp**2 + sigma_scatter**2)`
-
-The overall evaluation score is returned as `E_overall`.
-
-The E value can be interpreted as follows:
-
-- `E ≈ 1` means model predictions agree with experimental measurements within the expected uncertainty.
-- `E >> 1` means model predictions deviate significantly from experimental measurements.
-- `E << 1` means the experimental uncertainties may be overestimated.
+`E` is the objective function used to measure the agreement between model predictions and experimental data, relative to the total experimental uncertainty. An `E` value of 1 indicates agreement within 1σ on average.
 
 
 ## License
