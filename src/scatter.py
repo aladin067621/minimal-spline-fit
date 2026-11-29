@@ -3,7 +3,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .calc_engine import fit_trendline
+from .calculation import fit_trendline
 
 MIN_POINTS_FOR_FIT = 4
 FALLBACK_SCATTER = 1.0
