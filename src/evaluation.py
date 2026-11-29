@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 from .scatter import LOG_FLOOR
-from .calc_engine import fit_trendline
+from .calculation import fit_trendline
 
 OUTLIER_E_THRESHOLD = 9.0
 
