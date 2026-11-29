@@ -9,7 +9,7 @@ This code was used in the following article (not published yet):
 
 ## Method
 
-The experimental scatter (`sigma_scatter`) is estimated using the [Minimal Spline Fit method](https://garfield.chem.elte.hu/Turanyi/pdf/153_Nagy_ECM21-336.pdf). Spline trendlines of increasing complexity are fitted to each experimental data series, and the optimal fit is selected using the corrected Akaike Information Criterion ([AICc](https://ieeexplore.ieee.org/abstract/document/1100705/)). The scatter is then calculated from the residuals of the selected spline with a degrees-of-freedom correction.
+The experimental scatter (`sigma_scatter`) is estimated using the [Minimal Spline Fit method](https://www.researchgate.net/publication/351162756_Minimal_Spline_Fit_a_model-free_method_for_determining_statistical_noise_of_experimental_data_series). Spline trendlines of increasing complexity are fitted to each experimental data series, and the optimal fit is selected using the corrected Akaike Information Criterion ([AICc](https://ieeexplore.ieee.org/abstract/document/1100705/)). The scatter is then calculated from the residuals of the selected spline with a degrees-of-freedom correction.
 
 Model predictions are evaluated using the [objective function proposed by Turányi et al. (2012)](https://doi.org/10.1002/kin.20717). The method accounts for both the reported experimental uncertainty (`sigma_exp`) and the scatter of the experimental data (`sigma_scatter`). The total uncertainty is calculated as:
 
