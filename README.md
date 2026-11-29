@@ -25,7 +25,7 @@ pip install numpy scipy
 
 ## Usage
 
-### Standalone: Estimate Experimental Scatter
+### Estimate Experimental Scatter
 
 Provide a CSV file with the columns `series`, `x`, and `y_exp`:
 
@@ -39,7 +39,7 @@ for series, sigma in sorted(scatter.items()):
     print(f"{series}: sigma_scatter = {sigma:.4f}")
 ```
 
-### Full Evaluation: Compute E Values
+### Compute Error Values
 
 Provide a CSV file with the columns `series`, `x`, `y_exp`, `sigma_exp`, and `y_sim`:
 
@@ -58,7 +58,7 @@ for s, r in sorted(series_results.items()):
 print(f"E_overall = {e_overall:.4f}")
 ```
 
-### Running the Examples
+### you can find examples in this paths:
 
 ```bash
 python examples/scatter_only.py
@@ -85,11 +85,7 @@ series_1,150.0,0.7,0.07,0.68
 series_2,200.0,0.3,0.03,0.31
 ```
 
-Each series must contain at least 4 data points for spline fitting.
-
-## Output
-
-`E` is the objective function used to measure the agreement between model predictions and experimental data, relative to the total experimental uncertainty. An `E` value of 1 indicates agreement within 1σ on average.
+Note: Each series must contain at least 4 data points for spline fitting.
 
 
 ## License
